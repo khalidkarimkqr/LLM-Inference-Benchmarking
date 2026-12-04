@@ -2,7 +2,7 @@
 
 A research-oriented harness for measuring streaming LLM serving performance and testing GPU kernel optimizations. It separates client-side load generation from model serving, records per-request timings and token usage, and exports reproducible reports rather than relying on a single throughput number.
 
-**Status:** CPU benchmark client and local HTTP fixture tested; KV-cache and Triton RMSNorm experiments measured on an NVIDIA Tesla T4. Live vLLM/SGLang deployments, standalone CUDA C++, NCCL, cluster jobs and CUTLASS integration remain unvalidated. This repository is an AI-assisted implementation, not an upstream vLLM contribution or an official MLPerf submission.
+**Status:** CPU benchmark client and local HTTP fixture tested; KV-cache and Triton RMSNorm experiments measured on an NVIDIA Tesla T4. End-to-end vLLM serving measured on Tesla T4; SGLang, standalone CUDA C++, NCCL, cluster jobs and CUTLASS integration remain unvalidated. This repository is an AI-assisted implementation, not an upstream vLLM contribution or an official MLPerf submission.
 
 ## Architecture
 
@@ -90,6 +90,12 @@ FP16 microbenchmarks collected on a Colab T4 runtime on December 4, 2026:
 | KV-cache + attention, 4,096-token prefix, 64 steps | 22.482 ms | 18.533 ms | 1.21x |
 
 The fused RMSNorm implementation passed reference tolerance checks; KV-cache attention outputs matched exactly. Preallocation regressed at short prefixes, and the RMSNorm comparison includes output allocation differences. These are isolated workloads, not full-model throughput improvements. See the [GPU experiment report](docs/gpu-t4-results.md) for the complete results, negative findings, methodology and limitations. Raw GPU JSON, environment information and executed source snapshots are in [`examples/gpu-t4/`](examples/gpu-t4/).
+
+## Full-model serving results
+
+Qwen2.5-1.5B-Instruct served through vLLM 0.10.2 on Tesla T4 completed all 144 measured requests. Mean aggregate output throughput increased from 48.81 to 320.13 tokens/s (6.56x) as concurrency increased from 1 to 8, with mean p95 TTFT rising from 65.07 to 197.75 ms. The peak individual run reached 343.59 tokens/s. SGLang installation remains blocked by an unavailable package dependency, so no cross-engine comparison is reported.
+
+See the [full-model experiment report](docs/full-model-t4-results.md) and [six-run summary CSV](examples/full-model-t4/summary.csv) for the measurements and limitations.
 
 ## GPU performance lab
 
