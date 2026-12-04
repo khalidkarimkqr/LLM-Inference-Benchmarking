@@ -97,6 +97,10 @@ Qwen2.5-1.5B-Instruct served through vLLM 0.10.2 on Tesla T4 completed all 144 m
 
 See the [full-model experiment report](docs/full-model-t4-results.md) and [six-run summary CSV](examples/full-model-t4/summary.csv) for the measurements and limitations.
 
+![Measured throughput and TTFT by concurrency](docs/full-model-t4.svg)
+
+Run the [full-model notebook](Full-Model-Lab.ipynb) to reproduce the vLLM sweep. The standalone [experiment runner](experiments/serving_lab.py) also supports SGLang as a separate target; the published measurements cover vLLM only. See [serving methodology](docs/full-model-serving.md) for the setup and controls.
+
 ## GPU performance lab
 
 With a compatible CUDA toolkit, PyTorch and Triton:
