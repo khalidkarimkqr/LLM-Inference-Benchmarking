@@ -1,0 +1,24 @@
+# Client-only job; deploy a separate GPU-backed inference service first.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: inferbench-client
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: client
+        image: inferbench:local
+        imagePullPolicy: IfNotPresent
+        args: ["run", "--engine", "vllm", "--url", "http://vllm:8000/v1", "--model", "REPLACE_MODEL", "--output", "/results/run.json"]
+        resources:
+          requests: {cpu: "1", memory: "256Mi"}
+          limits: {cpu: "2", memory: "512Mi"}
+        volumeMounts:
+        - {name: results, mountPath: /results}
+      securityContext: {fsGroup: 1000}
+      volumes:
+      - name: results
+        persistentVolumeClaim: {claimName: inferbench-results}

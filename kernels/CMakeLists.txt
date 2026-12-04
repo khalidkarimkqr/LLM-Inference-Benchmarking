@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.24)
+project(inferbench_kernels LANGUAGES CXX CUDA)
+add_executable(row_sum reduction.cu)
+set_target_properties(row_sum PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+target_compile_options(row_sum PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-lineinfo>)
