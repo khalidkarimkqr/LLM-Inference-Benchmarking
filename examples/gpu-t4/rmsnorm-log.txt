@@ -1,0 +1,41 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "triton": "3.8.0",
+  "measurements": [
+    {
+      "rows": 4096,
+      "width": 768,
+      "dtype": "torch.float16",
+      "ms": {
+        "eager": 0.6210914318050657,
+        "inductor": 0.05905264234285296,
+        "triton": 0.054608780390969135
+      },
+      "triton_vs_eager": 11.373471946423068
+    },
+    {
+      "rows": 4096,
+      "width": 1024,
+      "dtype": "torch.float16",
+      "ms": {
+        "eager": 0.7377729266881943,
+        "inductor": 0.07565629739820222,
+        "triton": 0.07248592560673937
+      },
+      "triton_vs_eager": 10.178154179762586
+    },
+    {
+      "rows": 4096,
+      "width": 4096,
+      "dtype": "torch.float16",
+      "ms": {
+        "eager": 2.8576773603757224,
+        "inductor": 0.3132512937573826,
+        "triton": 0.2852767533150272
+      },
+      "triton_vs_eager": 10.01721075120351
+    }
+  ]
+}
