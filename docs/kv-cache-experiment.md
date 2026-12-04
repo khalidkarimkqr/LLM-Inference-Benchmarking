@@ -29,3 +29,5 @@ The static cache reserves its maximum capacity upfront, so it can waste memory o
 ## Reproduce on CUDA
 
 Open `GPU-Lab.ipynb` in Google Colab, select a GPU runtime and run all cells, or run `python kernels/kv_cache.py --device cuda --dtype float16 --prefixes 128 512 2048 4096 --output results/kv-cache-gpu.json` on a machine with CUDA-enabled PyTorch. GPU timings are recorded separately, including synchronized CUDA-event durations, and validation runs before measurement. Measured results on Tesla T4 are available in the [GPU experiment report](gpu-t4-results.md), including short-prefix regressions.
+
+Raw measurements: [cpu.json](../examples/kv-cache/cpu.json).

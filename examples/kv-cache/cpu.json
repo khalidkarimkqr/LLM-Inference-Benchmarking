@@ -1,0 +1,475 @@
+{
+  "experiment": "kv_cache_decode_microbenchmark",
+  "source": "measured_cpu",
+  "environment": {
+    "torch": "2.10.0+cpu",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_count": 5,
+    "cpu_model": "",
+    "threads": 1,
+    "cuda": null,
+    "gpu": null
+  },
+  "config": {
+    "device": "cpu",
+    "prefixes": [
+      128,
+      512,
+      2048
+    ],
+    "steps": 64,
+    "batch": 1,
+    "heads": 8,
+    "dim": 64,
+    "threads": 1,
+    "repeats": 7,
+    "warmup": 2,
+    "dtype": "float32"
+  },
+  "measurements": [
+    {
+      "prefix_tokens": 128,
+      "max_attention_abs_error": 0,
+      "logical_cache_write_bytes": {
+        "concat": 42074112,
+        "static": 262144
+      },
+      "modes": {
+        "append_only": {
+          "samples": {
+            "concat": [
+              {
+                "wall_ms": 1.456353000321542,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 1.528671999949438,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 1.32574500003102,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 1.360137000119721,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 1.5785870000399882,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 1.3342380002541177,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 1.4279590000114695,
+                "device_ms": null
+              }
+            ],
+            "static": [
+              {
+                "wall_ms": 0.6564219997926557,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.5985049997434544,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.5522349997590936,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.5625210001198866,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.553255999875546,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.6103030000303988,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.6487010000455484,
+                "device_ms": null
+              }
+            ]
+          },
+          "median_wall_ms": {
+            "concat": 1.4279590000114695,
+            "static": 0.5985049997434544
+          },
+          "wall_speedup": 2.385876476593438
+        },
+        "append_and_attention": {
+          "samples": {
+            "concat": [
+              {
+                "wall_ms": 3.353280999817798,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 3.7067449998176016,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 3.5512810000000172,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 3.4284140001545893,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 3.288252999936958,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 3.9025309997668955,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 3.744401999938418,
+                "device_ms": null
+              }
+            ],
+            "static": [
+              {
+                "wall_ms": 2.357525000206806,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 2.689617000214639,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 2.404185999694164,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 2.6078529999722377,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 3.148401000089507,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 2.9319640002540837,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 2.4738909996813163,
+                "device_ms": null
+              }
+            ]
+          },
+          "median_wall_ms": {
+            "concat": 3.5512810000000172,
+            "static": 2.6078529999722377
+          },
+          "wall_speedup": 1.3617642558985583
+        }
+      }
+    },
+    {
+      "prefix_tokens": 512,
+      "max_attention_abs_error": 0,
+      "logical_cache_write_bytes": {
+        "concat": 142737408,
+        "static": 262144
+      },
+      "modes": {
+        "append_only": {
+          "samples": {
+            "concat": [
+              {
+                "wall_ms": 4.508408000219788,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 4.807360000086192,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 5.5078189998312155,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 5.102556000110781,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 4.987011000139319,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 6.42487599998276,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 5.25206199972672,
+                "device_ms": null
+              }
+            ],
+            "static": [
+              {
+                "wall_ms": 0.60547500015673,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.5596860000878223,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.8281020000140416,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.574378999772307,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.8525190000909788,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.5611980000139738,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.7808700001987745,
+                "device_ms": null
+              }
+            ]
+          },
+          "median_wall_ms": {
+            "concat": 5.102556000110781,
+            "static": 0.60547500015673
+          },
+          "wall_speedup": 8.427360334927059
+        },
+        "append_and_attention": {
+          "samples": {
+            "concat": [
+              {
+                "wall_ms": 9.751545999733935,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 9.479043999817804,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 12.902882000162208,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 12.962331999915477,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 15.568082999834587,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 9.515328999896155,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 9.939489999851503,
+                "device_ms": null
+              }
+            ],
+            "static": [
+              {
+                "wall_ms": 6.091722999826743,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 5.596833999788942,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 5.582601999776671,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 5.638647000068886,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 18.861544000174035,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 8.970104999661999,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 6.065833000320708,
+                "device_ms": null
+              }
+            ]
+          },
+          "median_wall_ms": {
+            "concat": 9.939489999851503,
+            "static": 6.065833000320708
+          },
+          "wall_speedup": 1.6386026452304225
+        }
+      }
+    },
+    {
+      "prefix_tokens": 2048,
+      "max_attention_abs_error": 0,
+      "logical_cache_write_bytes": {
+        "concat": 545390592,
+        "static": 262144
+      },
+      "modes": {
+        "append_only": {
+          "samples": {
+            "concat": [
+              {
+                "wall_ms": 55.306235999978526,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 55.19620999984909,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 56.955108999773074,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 58.58400199986136,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 60.87244299988015,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 57.475436000004265,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 62.620557000172994,
+                "device_ms": null
+              }
+            ],
+            "static": [
+              {
+                "wall_ms": 0.7006499999988591,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.6415699999706703,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.6564529999195656,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.6374539998432738,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.7081309995555785,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.6941999999980908,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 0.691746000029525,
+                "device_ms": null
+              }
+            ]
+          },
+          "median_wall_ms": {
+            "concat": 57.475436000004265,
+            "static": 0.691746000029525
+          },
+          "wall_speedup": 83.08748586555052
+        },
+        "append_and_attention": {
+          "samples": {
+            "concat": [
+              {
+                "wall_ms": 81.96206999991773,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 70.04642599986255,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 80.09602299989638,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 69.41213699974469,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 81.79247899988695,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 83.69514600008188,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 110.85659999980635,
+                "device_ms": null
+              }
+            ],
+            "static": [
+              {
+                "wall_ms": 17.220450999957393,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 16.861528999925213,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 16.359860000193294,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 21.07364800031064,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 22.483099000055518,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 15.851020999889442,
+                "device_ms": null
+              },
+              {
+                "wall_ms": 16.42793199971493,
+                "device_ms": null
+              }
+            ]
+          },
+          "median_wall_ms": {
+            "concat": 81.79247899988695,
+            "static": 16.861528999925213
+          },
+          "wall_speedup": 4.850834049524793
+        }
+      }
+    }
+  ]
+}
